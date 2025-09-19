@@ -1,0 +1,57 @@
+-- =============================
+-- Employee Participation Information System
+-- Database Schema
+-- =============================
+
+-- 1. Department Table
+CREATE TABLE Department (
+    Num_S INT PRIMARY KEY,
+    Label VARCHAR(255) NOT NULL,
+    Manager_Name VARCHAR(255)
+);
+
+-- 2. Employee Table
+CREATE TABLE Employee (
+    Num_E INT PRIMARY KEY,
+    Name VARCHAR(255) NOT NULL,
+    Position VARCHAR(255),
+    Salary DECIMAL(10, 2),
+    Department_Num_S INT,
+    CONSTRAINT fk_employee_department
+        FOREIGN KEY (Department_Num_S)
+        REFERENCES Department(Num_S)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+);
+
+-- 3. Project Table
+CREATE TABLE Project (
+    Num_P INT PRIMARY KEY,
+    Title VARCHAR(255) NOT NULL,
+    Start_Date DATE,
+    End_Date DATE,
+    Department_Num_S INT,
+    CONSTRAINT fk_project_department
+        FOREIGN KEY (Department_Num_S)
+        REFERENCES Department(Num_S)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+);
+
+-- 4. Employee_Project Table (Associative Entity)
+CREATE TABLE Employee_Project (
+    Employee_Num_E INT,
+    Project_Num_P INT,
+    Role VARCHAR(255),
+    PRIMARY KEY (Employee_Num_E, Project_Num_P),
+    CONSTRAINT fk_emp_proj_employee
+        FOREIGN KEY (Employee_Num_E)
+        REFERENCES Employee(Num_E)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    CONSTRAINT fk_emp_proj_project
+        FOREIGN KEY (Project_Num_P)
+        REFERENCES Project(Num_P)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
